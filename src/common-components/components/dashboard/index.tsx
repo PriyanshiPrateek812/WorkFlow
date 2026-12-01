@@ -1,9 +1,10 @@
 import { useState } from 'react'
-import { AddRounded, ApprovalRounded, BuildRounded, CheckCircleRounded, ChevronRightRounded, DashboardRounded, PersonRounded, TaskAltRounded } from '@mui/icons-material'
+import { ApprovalRounded, BuildRounded, CheckCircleRounded, ChevronRightRounded, DashboardRounded, TaskAltRounded } from '@mui/icons-material'
 import NavBar from '../navBar'
 import Header from '../../organisms/Header'
 import type { User } from '../../state/AuthContextStore'
 import { getNavigationLabels } from '../../utils/utils'
+import WelcomeRow from '../../molecules/welcomeRow'
 
 type DashboardPageProps = { user: User; onLogout: () => void }
 
@@ -22,12 +23,7 @@ function DashboardPage({ user, onLogout }: DashboardPageProps) {
         <Header mobileOpen={mobileOpen} setMobileOpen={setMobileOpen} activeItem={activeItem} name={user.name} logout={onLogout}/>
 
         <section className="page-content">
-          <div className="welcome-row">
-            <div><div className="eyebrow"><span className="eyebrow-dot" /> MONDAY, JUNE 16, 2025</div><h1>Good morning, {user.name.split(' ')[0]} <span className="wave">✦</span></h1><p>Here’s what’s happening across your workspace today.</p></div>
-            <button className="primary-button" onClick={() => setActiveItem(role === 'Designer / BA' ? 'Create a CR' : navigation[1] ?? 'Home')}><AddRounded />{role === 'Designer / BA' ? 'Create a CR' : 'New update'}</button>
-          </div>
-
-          <div className="role-context"><span className="context-icon"><PersonRounded /></span><span>Signed in as <strong>{role}</strong></span><span className="context-divider" /><span className="context-team">{user.team}</span></div>
+          <WelcomeRow name={user.name} />
 
           <div className="stats-grid">
             <article className="stat-card"><div className="stat-top"><span className="stat-label">Open items</span><span className="stat-icon stat-icon--violet"><TaskAltRounded /></span></div><div className="stat-value">12</div><div className="stat-foot"><span className="trend-up">↗ 8.2%</span><span>vs. last week</span></div><div className="sparkline"><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /></div></article>
@@ -49,7 +45,7 @@ function DashboardPage({ user, onLogout }: DashboardPageProps) {
               {!reviewItems.length && <div className="empty-tasks"><CheckCircleRounded /><span>You’re all caught up</span></div>}
             </div><button className="panel-footer-button">Open my tasks <ChevronRightRounded /></button></article>
           </div>
-          <footer className="page-footer"><span><DashboardRounded /> Northstar workspace</span><span>All changes saved just now</span></footer>
+          <footer className="page-footer"><span><DashboardRounded /> Your workspace</span></footer>
         </section>
       </main>
       {/* {mobileOpen && <button className="mobile-scrim" aria-label="Close navigation" onClick={() => setMobileOpen(false)} />} */}

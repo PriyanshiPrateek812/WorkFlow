@@ -3,7 +3,6 @@ import {
   AutoAwesomeRounded,
   ChevronLeftRounded,
   ChevronRightRounded,
-  ExpandMoreRounded,
   SettingsRounded,
 } from '@mui/icons-material'
 import { WORKFLOW } from '../../constants/constant'
@@ -22,8 +21,6 @@ export default function NavBar({ role, displayName, activeItem, mobileOpen, onNa
           {collapsed ? <ChevronRightRounded /> : <ChevronLeftRounded />}
         </button>
       </div>
-
-      {!collapsed && <div className="workspace-select"><div className="workspace-avatar">N</div><div className="workspace-copy"><strong>Northstar Studio</strong><span>{role} workspace</span></div><ExpandMoreRounded className="workspace-chevron" /></div>}
 
       <nav className="navigation" aria-label="Main navigation">
         <div className="nav-caption">{!collapsed && 'WORKSPACE'}</div>
