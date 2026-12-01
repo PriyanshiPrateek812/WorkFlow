@@ -1,66 +1,14 @@
 import { useState } from 'react'
 import {
-  AccessTimeRounded,
-  AccountTreeRounded,
-  AddRounded,
-  ApprovalRounded,
   AutoAwesomeRounded,
-  BuildRounded,
   ChevronLeftRounded,
   ChevronRightRounded,
   ExpandMoreRounded,
-  HomeRounded,
   SettingsRounded,
-  TaskAltRounded,
 } from '@mui/icons-material'
-import type { SvgIconComponent } from '@mui/icons-material'
 import { WORKFLOW } from '../../constants/constant'
-
-export type Role = 'Admin' | 'Developer' | 'Designer / BA' | 'Manager' | 'Lead'
-
-type NavItem = { label: string; icon: SvgIconComponent; badge?: string }
-
-const navigationByRole: Record<Role, NavItem[]> = {
-  Admin: [
-    { label: 'Home', icon: HomeRounded },
-    { label: 'Attendance approvals', icon: AccessTimeRounded, badge: '8' },
-    { label: 'PR approvals', icon: ApprovalRounded, badge: '5' },
-    { label: 'Build pipeline', icon: BuildRounded },
-    { label: 'Story approvals', icon: TaskAltRounded, badge: '3' },
-  ],
-  Developer: [
-    { label: 'Home', icon: HomeRounded },
-    { label: 'My pull requests', icon: AccountTreeRounded, badge: '4' },
-    { label: 'Attendance', icon: AccessTimeRounded },
-  ],
-  'Designer / BA': [
-    { label: 'Home', icon: HomeRounded },
-    { label: 'Attendance', icon: AccessTimeRounded },
-    { label: 'Create a CR', icon: AddRounded },
-    { label: 'User stories', icon: TaskAltRounded },
-  ],
-  Manager: [
-    { label: 'Home', icon: HomeRounded },
-    { label: 'Attendance', icon: AccessTimeRounded },
-    { label: 'PR approvals', icon: ApprovalRounded, badge: '5' },
-  ],
-  Lead: [
-    { label: 'Home', icon: HomeRounded },
-    { label: 'Attendance', icon: AccessTimeRounded },
-    { label: 'Approvals', icon: ApprovalRounded, badge: '5' },
-  ],
-}
-
-export const getNavigationLabels = (role: Role) => navigationByRole[role].map(({ label }) => label)
-
-type NavBarProps = {
-  role: Role
-  displayName: string
-  activeItem: string
-  mobileOpen: boolean
-  onNavigate: (item: string) => void
-  onCloseMobile: () => void
-}
+import type { NavBarProps } from '../../types'
+import { navigationByRole } from '../../utils/utils'
 
 export default function NavBar({ role, displayName, activeItem, mobileOpen, onNavigate, onCloseMobile }: NavBarProps) {
   const [collapsed, setCollapsed] = useState(false)

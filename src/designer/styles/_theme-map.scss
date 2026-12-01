@@ -1,0 +1,6 @@
+@use 'sass:map';
+@use './variables' as vars;
+
+@function designer-color($theme, $token) {
+  @return map.get(map.get(vars.$designer-colors, $theme), $token);
+}
