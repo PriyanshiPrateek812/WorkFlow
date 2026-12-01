@@ -1,0 +1,6 @@
+@use 'sass:map';
+@use './variables' as vars;
+
+@function techlead-color($theme, $token) {
+  @return map.get(map.get(vars.$techlead-colors, $theme), $token);
+}

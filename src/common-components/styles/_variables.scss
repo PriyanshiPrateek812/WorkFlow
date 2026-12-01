@@ -1,0 +1,32 @@
+$theme-colors: (
+  light: (
+    page: #f7f8fa,
+    surface: #ffffff,
+    surface-raised: #ffffff,
+    text: #22262f,
+    text-muted: #898c99,
+    border: #eaecf0,
+    primary: #6e5ce7,
+    primary-hover: #5848c2,
+    primary-soft: #f1efff,
+    success: #218763,
+    warning: #ca8a25,
+    danger: #c75050,
+  ),
+  dark: (
+    page: #171923,
+    surface: #202330,
+    surface-raised: #282c3b,
+    text: #f0f1f6,
+    text-muted: #a1a5b5,
+    border: #383c4d,
+    primary: #a99cff,
+    primary-hover: #b8adff,
+    primary-soft: #302b49,
+    success: #59c79a,
+    warning: #f1bd65,
+    danger: #f28a8a,
+  ),
+);
+
+$theme-color-keys: page, surface, surface-raised, text, text-muted, border, primary, primary-hover, primary-soft, success, warning, danger;

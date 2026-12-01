@@ -1,0 +1,23 @@
+@use './common-components/styles/theme-map';
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root{font-family:'DM Sans',sans-serif;color:var(--color-text);background:var(--color-page);font-synthesis:none;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-optical-sizing:auto;font-weight:400}*{box-sizing:border-box}body{margin:0;min-width:320px;min-height:100vh;background:var(--color-page);color:var(--color-text)}button{font:inherit}button:focus-visible{outline:3px solid #a996ff;outline-offset:2px}#root{min-height:100vh}
+
+:root[data-theme='dark'] {
+  .app-shell, .login-page { background-color: var(--color-page); color: var(--color-text); }
+  .sidebar, .topbar, .stat-card, .panel, .login-card, .role-menu { background-color: var(--color-surface); color: var(--color-text); border-color: var(--color-border); }
+  .brand-name, .workspace-copy strong, .profile-copy strong, .breadcrumbs strong,
+  .welcome-row h1, .section-heading h2, .panel-heading h3, .login-brand,
+  .login-heading h1, .login-form label, .stat-value, .activity-body p strong,
+  .task-copy strong { color: var(--color-text); }
+  .workspace-copy span, .profile-copy span, .breadcrumbs, .welcome-row p,
+  .section-heading p, .panel-subtitle, .stat-label, .stat-foot, .activity-body span,
+  .login-heading p, .login-footer { color: var(--color-text-muted); }
+  .workspace-select, .sidebar-divider, .brand-row, .topbar, .demo-accounts,
+  .login-form input, .demo-grid button { border-color: var(--color-border); }
+  .workspace-select, .login-form input, .demo-grid button, .role-option { background-color: var(--color-surface-raised); color: var(--color-text); }
+  .nav-item--active, .role-option:hover, .role-option--selected { background-color: var(--color-primary-soft); color: var(--color-primary); }
+  .login-page { background-image: none; }
+  .login-card { box-shadow: 0 24px 70px #0005; }
+}

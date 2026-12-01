@@ -1,0 +1,17 @@
+@use 'sass:map';
+@use './variables' as vars;
+
+:root,
+:root[data-theme='light'] {
+  @each $key in vars.$theme-color-keys {
+    --color-#{$key}: #{map.get(map.get(vars.$theme-colors, light), $key)};
+  }
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  @each $key in vars.$theme-color-keys {
+    --color-#{$key}: #{map.get(map.get(vars.$theme-colors, dark), $key)};
+  }
+  color-scheme: dark;
+}
