@@ -3,7 +3,7 @@ import {
   AutoAwesomeRounded,
   ChevronLeftRounded,
   ChevronRightRounded,
-  SettingsRounded,
+  SettingsOutlined,
 } from '@mui/icons-material'
 import { WORKFLOW } from '../../constants/constant'
 import type { NavBarProps } from '../../types'
@@ -38,7 +38,7 @@ export default function NavBar({ role, displayName, activeItem, mobileOpen, onNa
         <div className="profile-row">
           <div className="user-avatar">{displayName.split(' ').map((part) => part[0]).slice(0, 2).join('').toUpperCase()}</div>
           {!collapsed && <div className="profile-copy"><strong>{displayName}</strong><span>{role}</span></div>}
-          {!collapsed && <SettingsRounded className="profile-more" />}
+          {!collapsed && <SettingsOutlined  className="profile-more" />}
         </div>
       </div>
     </aside>
