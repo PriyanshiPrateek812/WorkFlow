@@ -6,7 +6,7 @@ export function StatsGrid({ stats }: StatsGridProps) {
   return (
     <div className="stats-grid">
       {stats.map(({ label, value, icon: Icon, tone, footLead, footDetail, visual, status }) => (
-        <article className="stat-card" key={label}>
+        <article className="stat-card" key={label} onClick={() => console.log(`Clicked on ${label}`)}>
           <div className="stat-top"><span className="stat-label">{label}</span><span className={`stat-icon stat-icon--${tone}`}><Icon /></span></div>
           <div className={`stat-value${status ? ' stat-value--status' : ''}`}>{status && <span className="status-dot" />}{value}</div>
           <div className="stat-foot">{footLead && <span className={tone === 'green' || footLead.startsWith('↗') ? 'trend-up' : tone === 'amber' ? 'stat-neutral' : ''}>{footLead}</span>}{footDetail && <span>{footDetail}</span>}</div>
