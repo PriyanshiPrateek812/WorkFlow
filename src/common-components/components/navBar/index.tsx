@@ -11,7 +11,10 @@ import { navigationByRole } from '../../utils/utils'
 
 export default function NavBar({ role, displayName, activeItem, mobileOpen, onNavigate, onCloseMobile }: NavBarProps) {
   const [collapsed, setCollapsed] = useState(false)
-
+  const handleNavigate = (label: string) => {
+    onNavigate(label)
+    onCloseMobile()
+  }
   return (
     <aside className={`sidebar ${collapsed ? 'sidebar--collapsed' : ''} ${mobileOpen ? 'sidebar--mobile-open' : ''}`}>
       <div className="brand-row">
@@ -25,7 +28,7 @@ export default function NavBar({ role, displayName, activeItem, mobileOpen, onNa
       <nav className="navigation" aria-label="Main navigation">
         <div className="nav-caption">{!collapsed && 'WORKSPACE'}</div>
         {navigationByRole[role].map(({ label, icon: Icon, badge }) => (
-          <button key={label} className={`nav-item ${activeItem === label ? 'nav-item--active' : ''}`} onClick={() => { onNavigate(label); onCloseMobile() }} title={collapsed ? label : undefined}>
+          <button key={label} className={`nav-item ${activeItem === label ? 'nav-item--active' : ''}`} onClick={() => handleNavigate(label)} title={collapsed ? label : undefined}>
             <Icon className="nav-icon" /><span className="nav-label">{!collapsed && label}</span>
             {!collapsed && badge && <span className="nav-badge">{badge}</span>}
             {collapsed && badge && <span className="collapsed-dot" />}
