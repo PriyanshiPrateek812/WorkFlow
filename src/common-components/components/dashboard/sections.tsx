@@ -31,7 +31,7 @@ export function OverviewGrid({ activities, tasks, activitySubtitle, taskSubtitle
   return (
     <div className="overview-grid">
       <article className="panel activity-panel">
-        <div className="panel-heading"><div><h3>Recent activity</h3><span className="panel-subtitle">{activitySubtitle}</span></div><button className="more-button" aria-label="More activity options">···</button></div>
+        <div className="panel-heading"><div><h3>Recent activity</h3><span className="panel-subtitle">{activitySubtitle}</span></div></div>
         <div className="activity-list">
           {activities.map((activity) => <ActivityRow key={`${activity.initials}-${activity.time}-${activity.action}`} activity={activity} />)}
         </div>
