@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react'
+import { useState, type ChangeEvent } from 'react'
 import { ChevronRightRounded } from '@mui/icons-material'
 import type { User } from './common-components/state/AuthContextStore'
 import './Login.css'
@@ -19,7 +19,7 @@ export default function LoginPage({ onLogin }: LoginPageProps) {
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  function handleSubmit(event: ChangeEvent<HTMLFormElement>) {
     event.preventDefault()
     const enteredUsername = username.trim().toLowerCase()
     const account = DEMO_ACCOUNTS.find((candidate) => (
