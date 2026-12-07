@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { NavLink } from 'react-router-dom'
 import {
   AutoAwesomeRounded,
   ChevronLeftRounded,
@@ -9,12 +10,8 @@ import { WORKFLOW } from '../../constants/constant'
 import type { NavBarProps } from '../../types'
 import { navigationByRole } from '../../utils/utils'
 
-export default function NavBar({ role, displayName, activeItem, mobileOpen, onNavigate, onCloseMobile }: NavBarProps) {
+export default function NavBar({ role, displayName, mobileOpen, onCloseMobile }: NavBarProps) {
   const [collapsed, setCollapsed] = useState(false)
-  const handleNavigate = (label: string) => {
-    onNavigate(label)
-    onCloseMobile()
-  }
   return (
     <aside className={`sidebar ${collapsed ? 'sidebar--collapsed' : ''} ${mobileOpen ? 'sidebar--mobile-open' : ''}`}>
       <div className="brand-row">
@@ -27,12 +24,12 @@ export default function NavBar({ role, displayName, activeItem, mobileOpen, onNa
 
       <nav className="navigation" aria-label="Main navigation">
         <div className="nav-caption">{!collapsed && 'WORKSPACE'}</div>
-        {navigationByRole[role].map(({ label, icon: Icon, badge }) => (
-          <button key={label} className={`nav-item ${activeItem === label ? 'nav-item--active' : ''}`} onClick={() => handleNavigate(label)} title={collapsed ? label : undefined}>
+        {navigationByRole[role].map(({ label, path, icon: Icon, badge }) => (
+          <NavLink key={label} to={path} end={path === '/'} className={({ isActive }) => `nav-item ${isActive ? 'nav-item--active' : ''}`} onClick={onCloseMobile} title={collapsed ? label : undefined}>
             <Icon className="nav-icon" /><span className="nav-label">{!collapsed && label}</span>
             {!collapsed && badge && <span className="nav-badge">{badge}</span>}
             {collapsed && badge && <span className="collapsed-dot" />}
-          </button>
+          </NavLink>
         ))}
       </nav>
 
