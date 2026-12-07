@@ -6,13 +6,13 @@
 
 :root[data-theme='dark'] {
   .app-shell, .login-page { background-color: var(--color-page); color: var(--color-text); }
-  .sidebar, .topbar, .stat-card, .panel, .login-card, .role-menu { background-color: var(--color-surface); color: var(--color-text); border-color: var(--color-border); }
+  .sidebar, .topbar, .stat-card, .panel, .login-card, .role-menu, .placeholder-card { background-color: var(--color-surface); color: var(--color-text); border-color: var(--color-border); }
   .brand-name, .workspace-copy strong, .profile-copy strong, .breadcrumbs strong,
-  .welcome-row h1, .section-heading h2, .panel-heading h3, .login-brand,
+  .welcome-row h1, .section-heading h2, .panel-heading h3, .placeholder-page h1, .placeholder-card h2, .login-brand,
   .login-heading h1, .login-form label, .stat-value, .activity-body p strong,
   .task-copy strong { color: var(--color-text); }
   .workspace-copy span, .profile-copy span, .breadcrumbs, .welcome-row p,
-  .section-heading p, .panel-subtitle, .stat-label, .stat-foot, .activity-body span,
+  .section-heading p, .panel-subtitle, .placeholder-page > p:last-of-type, .placeholder-card p, .stat-label, .stat-foot, .activity-body span,
   .login-heading p, .login-footer { color: var(--color-text-muted); }
   .workspace-select, .sidebar-divider, .brand-row, .topbar, .demo-accounts,
   .login-form input, .demo-grid button { border-color: var(--color-border); }

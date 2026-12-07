@@ -5,35 +5,35 @@ export const useIsMobileView = () => useMediaQuery('(max-width: 599.9px)');
 export const useIsTabletView = () => useMediaQuery('(min-width: 600px) and (max-width: 899.9px)');
 export const useIsDesktopView = () => useMediaQuery('(min-width: 900px)');
 
-type NavItem = { label: string; icon: SvgIconComponent; badge?: string }
+export type NavItem = { label: string; path: string; icon: SvgIconComponent; badge?: string }
 export const navigationByRole: Record<Role, NavItem[]> = {
   Admin: [
-    { label: 'Home', icon: HomeRounded },
-    { label: 'Attendance approvals', icon: AccessTimeRounded, badge: '8' },
-    { label: 'Approve PRs', icon: ApprovalRounded, badge: '5' },
-    { label: 'Build pipeline', icon: BuildRounded },
-    { label: 'Story approvals', icon: TaskAltRounded, badge: '3' },
+    { label: 'Home', path: '/', icon: HomeRounded },
+    { label: 'Attendance approvals', path: '/attendance-approvals', icon: AccessTimeRounded, badge: '8' },
+    { label: 'Approve PRs', path: '/approve-prs', icon: ApprovalRounded, badge: '5' },
+    { label: 'Build pipeline', path: '/build-pipeline', icon: BuildRounded },
+    { label: 'Story approvals', path: '/story-approvals', icon: TaskAltRounded, badge: '3' },
   ],
   Developer: [
-    { label: 'Home', icon: HomeRounded },
-    { label: 'My pull requests', icon: AccountTreeRounded, badge: '4' },
-    { label: 'Attendance', icon: AccessTimeRounded },
+    { label: 'Home', path: '/', icon: HomeRounded },
+    { label: 'My pull requests', path: '/my-pull-requests', icon: AccountTreeRounded, badge: '4' },
+    { label: 'Attendance', path: '/attendance', icon: AccessTimeRounded },
   ],
   'Designer / BA': [
-    { label: 'Home', icon: HomeRounded },
-    { label: 'Attendance', icon: AccessTimeRounded },
-    { label: 'Create a CR', icon: AddRounded },
-    { label: 'User stories', icon: TaskAltRounded },
+    { label: 'Home', path: '/', icon: HomeRounded },
+    { label: 'Attendance', path: '/attendance', icon: AccessTimeRounded },
+    { label: 'Create a CR', path: '/create-cr', icon: AddRounded },
+    { label: 'User stories', path: '/user-stories', icon: TaskAltRounded },
   ],
   Manager: [
-    { label: 'Home', icon: HomeRounded },
-    { label: 'Attendance', icon: AccessTimeRounded },
-    { label: 'Approve PRs', icon: ApprovalRounded, badge: '5' },
+    { label: 'Home', path: '/', icon: HomeRounded },
+    { label: 'Attendance', path: '/attendance', icon: AccessTimeRounded },
+    { label: 'Approve PRs', path: '/approve-prs', icon: ApprovalRounded, badge: '5' },
   ],
   Lead: [
-    { label: 'Home', icon: HomeRounded },
-    { label: 'Attendance', icon: AccessTimeRounded },
-    { label: 'Approvals', icon: ApprovalRounded, badge: '5' },
+    { label: 'Home', path: '/', icon: HomeRounded },
+    { label: 'Attendance', path: '/attendance', icon: AccessTimeRounded },
+    { label: 'Approvals', path: '/approvals', icon: ApprovalRounded, badge: '5' },
   ],
 }
 export type Role = 'Admin' | 'Developer' | 'Designer / BA' | 'Manager' | 'Lead'
