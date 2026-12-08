@@ -15,8 +15,8 @@ const DEMO_ACCOUNTS: DemoAccount[] = [
 ]
 
 export default function LoginPage({ onLogin }: LoginPageProps) {
-  const [username, setUsername] = useState('')
-  const [password, setPassword] = useState('')
+  const [username, setUsername] = useState('admin')
+  const [password, setPassword] = useState('123')
   const [error, setError] = useState('')
 
   function handleSubmit(event: ChangeEvent<HTMLFormElement>) {
