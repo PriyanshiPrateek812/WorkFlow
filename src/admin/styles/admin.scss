@@ -1,0 +1,201 @@
+.attendance_page_header {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 20px 22px;
+  color: var(--color-text);
+  background-color: var(--color-surface) !important;
+  border-color: var(--color-border);
+  border-radius: 11px;
+}
+
+.attendance_page_header__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.attendance_page_header__title.MuiTypography-root {
+  margin: 0;
+  color: var(--color-text);
+  font-family: Manrope, sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.45px;
+}
+
+.attendance_page_header__subtitle.MuiTypography-root {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.55;
+}
+
+.attendance_page_header__count {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.attendance_page_header__count > div {
+  padding: 6px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: 7px;
+  background-color: var(--color-page);
+}
+
+.attendance_page_header__count .MuiTypography-root {
+  color: var(--color-text-muted);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  .attendance_page_header {
+    gap: 10px;
+    padding: 16px;
+  }
+
+  .attendance_page_header__header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .attendance_page_header__count {
+    justify-content: flex-start;
+  }
+}
+.attendance_approval{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.attendance_summary_card {
+  min-width: 0;
+  color: var(--color-text);
+  background-color: var(--color-surface) !important;
+  border: 1px solid var(--color-border);
+  border-radius: 11px;
+  box-shadow: none !important;
+}
+
+.attendance_summary_header.MuiCardHeader-root {
+  padding: 18px 20px 8px;
+}
+
+.attendance_summary_header .MuiCardHeader-title {
+  color: var(--color-text);
+  font-family: Manrope, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+}
+
+.attendance_summary_content.MuiCardContent-root {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  padding: 8px 20px 20px;
+}
+
+.attendance_summary_content.MuiCardContent-root:last-child {
+  padding-bottom: 20px;
+}
+
+.attendance_summary_item.MuiCard-root {
+  min-width: 0;
+  margin: 0;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  box-shadow: none;
+}
+
+.attendance_summary_item_content.MuiCardContent-root,
+.attendance_summary_item_content.MuiCardContent-root:last-child {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 5px;
+  padding: 12px 14px;
+}
+
+.attendance_summary_item_title.MuiTypography-root {
+  overflow: hidden;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.attendance_summary_item_count.MuiTypography-root {
+  font-family: Manrope, sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.5px;
+}
+
+.attendance_summary_item--total {
+  color: #2858a5 !important;
+  background-color: #dbeafe !important;
+  border-color: #d8e6ff !important;
+}
+
+.attendance_summary_item--approved {
+  color: #25734f !important;
+  background-color: #dcfce7 !important;
+  border-color: #d4eddd !important;
+}
+
+.attendance_summary_item--pending {
+  color: #93651b !important;
+  background-color: #fef3c7 !important;
+  border-color: #f5e7ba !important;
+}
+
+.attendance_summary_item--rejected {
+  color: #a94040 !important;
+  background-color: #fee2e2 !important;
+  border-color: #f5d9d6 !important;
+}
+
+@media (max-width: 600px) {
+  .attendance_summary_header.MuiCardHeader-root {
+    padding: 16px 14px 8px;
+  }
+
+  .attendance_summary_content.MuiCardContent-root {
+    gap: 8px;
+    padding: 8px 14px 14px;
+  }
+
+  .attendance_summary_content.MuiCardContent-root:last-child {
+    padding-bottom: 14px;
+  }
+
+  .attendance_summary_item_content.MuiCardContent-root,
+  .attendance_summary_item_content.MuiCardContent-root:last-child {
+    gap: 4px;
+    padding: 10px 8px;
+  }
+
+  .attendance_summary_item_title.MuiTypography-root {
+    font-size: 10px;
+  }
+
+  .attendance_summary_item_count.MuiTypography-root {
+    font-size: 19px;
+  }
+}
