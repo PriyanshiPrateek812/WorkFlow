@@ -1,2 +1,7 @@
-import PlaceholderPage from '../../common-components/components/PlaceholderPage'
-export default function AttendanceApprovalsPage() { return <PlaceholderPage title="Attendance approvals" role="Admin" /> }
+import AttendanceApproval from '../../admin/components/attendanceApproval'
+import '../styles/admin.scss'
+export default function AttendanceApprovalsPage() {
+    return(
+        <AttendanceApproval />
+    )
+}
