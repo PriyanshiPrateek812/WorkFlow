@@ -1,7 +1,6 @@
-import {useState} from 'react';
 import {AgGridReact} from 'ag-grid-react';
 import { AllCommunityModule, ModuleRegistry } from 'ag-grid-community';
-import type { ICellRendererParams } from 'ag-grid-community';
+import type { ColDef, ICellRendererParams } from 'ag-grid-community';
 import 'ag-grid-community/styles/ag-grid.css';
 import 'ag-grid-community/styles/ag-theme-alpine.css';
 
@@ -17,7 +16,7 @@ type AttendanceRow = {
     inTime: string;
     outTime: string;
     hours: number;
-    status: AttendanceStatus;
+    status?: AttendanceStatus;
 };
 
 function editStatusRenderer(params: ICellRendererParams<AttendanceRow, AttendanceStatus>) {
@@ -37,7 +36,7 @@ function editStatusRenderer(params: ICellRendererParams<AttendanceRow, Attendanc
     );
 }
 export default function ApprovalTable() {
-    const [rowData] = useState([
+    const rowData: AttendanceRow[] = [
         { id: 1, employeeId: "10061", employeeName: "Aarav Sharma", loggedDate: "2025-12-31", inTime: "", outTime: "18:00", hours: 9},
         { id: 2, employeeId: "10061", employeeName: "Aarav Sharma", loggedDate: "2025-12-30", inTime: "09:05", outTime: "18:10", hours: 9.1},
         { id: 3, employeeId: "10061", employeeName: "Aarav Sharma", loggedDate: "2025-12-29", inTime: "08:55", outTime: "17:55", hours: 9},
@@ -59,8 +58,8 @@ export default function ApprovalTable() {
         { id: 19, employeeId: "10066", employeeName: "Meera Shah", loggedDate: "2025-12-31", inTime: "09:05", outTime: "18:00", hours: 8.9 },
         { id: 20, employeeId: "10066", employeeName: "Meera Shah", loggedDate: "2025-12-30", inTime: "09:00", outTime: "17:45", hours: 8.8 },
 
-    ])
-    const [colDefs, setColDefs] = useState([
+    ];
+    const colDefs: ColDef<AttendanceRow>[] = [
         { 
             field: "employeeId", 
             headerName: "Employee ID",
@@ -84,27 +83,21 @@ export default function ApprovalTable() {
             headerName: "In Time",
             minWidth: 100,
             maxWidth: 100,  
-            valueGetter: (params: { data: { inTime: string } }) => {
-                const inTime = params.data.inTime;
-                return inTime ? inTime : "-";
-            }
+            valueGetter: ({ data }) => data?.inTime || "-"
         },
         { 
             field: "outTime", 
             headerName: "Out Time",
             minWidth: 100,
             maxWidth: 100,
-            valueGetter: (params: { data: { outTime: string } }) => {
-                const outTime = params.data.outTime;
-                return outTime ? outTime : "-";
-            }
+            valueGetter: ({ data }) => data?.outTime || "-"
         },
         { 
             field: "hours", 
             headerName: "Hours",
             minWidth: 100,
             maxWidth: 100,
-            valueFormatter: (params: { value: number }) => params.value.toFixed(2)
+            valueFormatter: ({ value }) => value?.toFixed(2) ?? "-"
         },
         { 
             field: "status", 
@@ -113,7 +106,7 @@ export default function ApprovalTable() {
             maxWidth: 130,
             cellRenderer: editStatusRenderer
         },
-    ]);
+    ];
     return(
         <div className="ag-theme-alpine attendance-grid">
             <AgGridReact
