@@ -21,3 +21,52 @@
   .login-page { background-image: none; }
   .login-card { box-shadow: 0 24px 70px #0005; }
 }
+
+.error-dialog .MuiDialog-paper {
+  width: min(100% - 32px, 420px);
+  margin: 16px;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: 0 22px 60px rgba(18, 20, 35, 0.22);
+}
+
+.error-dialog__title.MuiDialogTitle-root {
+  padding: 22px 24px 8px;
+  color: var(--color-text);
+  font-family: Manrope, sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.25px;
+}
+
+.error-dialog__message.MuiDialogContentText-root {
+  color: var(--color-text-muted);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.error-dialog__actions.MuiDialogActions-root {
+  padding: 14px 24px 20px;
+}
+
+.error-dialog__button.MuiButton-root {
+  min-width: 86px;
+  min-height: 34px;
+  padding: 0 14px;
+  border-radius: 8px;
+  background-color: var(--color-primary);
+  color: #fff;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: none;
+  box-shadow: 0 3px 8px color-mix(in srgb, var(--color-primary) 24%, transparent);
+}
+
+.error-dialog__button.MuiButton-root:hover {
+  background-color: var(--color-primary-hover);
+}

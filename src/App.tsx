@@ -12,7 +12,8 @@ import AdminApprovePrs from './admin/pages/ApprovePrsPage'
 import AdminBuildPipeline from './admin/pages/BuildPipelinePage'
 import AdminStoryApprovals from './admin/pages/StoryApprovalsPage'
 import DeveloperPullRequests from './developer/pages/MyPullRequestsPage'
-import DeveloperAttendance from './developer/pages/AttendancePage'
+// import DeveloperAttendance from './developer/pages/AttendancePage'
+import AttendanceLogHrs from './common-components/components/attendanceLogHrs'
 import DesignerAttendance from './designer/pages/AttendancePage'
 import DesignerCreateCr from './designer/pages/CreateCrPage'
 import DesignerUserStories from './designer/pages/UserStoriesPage'
@@ -31,7 +32,7 @@ const pageByRoleAndPath: Record<Role, Record<string, ComponentType>> = {
   },
   Developer: {
     '/my-pull-requests': DeveloperPullRequests,
-    '/attendance': DeveloperAttendance,
+    '/attendance': AttendanceLogHrs,
   },
   'Designer / BA': {
     '/attendance': DesignerAttendance,
