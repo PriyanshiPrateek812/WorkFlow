@@ -38,3 +38,24 @@ export const navigationByRole: Record<Role, NavItem[]> = {
 }
 export type Role = 'Admin' | 'Developer' | 'Designer / BA' | 'Manager' | 'Lead'
 export const getNavigationLabels = (role: Role) => navigationByRole[role].map(({ label }) => label)
+
+export const calcTime = ({
+  inTime,
+  outTime
+}: {
+  inTime: string;
+  outTime: string;
+}) => {
+  const [inHour, inMin] = inTime.split(":").map(Number);
+  const [outHour, outMin] = outTime.split(":").map(Number);
+
+  const start = inHour * 60 + inMin;
+  const end = outHour * 60 + outMin;
+
+  const diff = end - start;
+
+  const hours = Math.floor(diff / 60);
+  const minutes = diff % 60;
+
+  return `${hours} : ${minutes}`;
+};
