@@ -108,6 +108,14 @@
   font-family: Manrope, sans-serif;
 }
 
+.ag-grid-scrolling-cells{
+  background-color: #dbeafe;
+}
+
+.ag-header-row .ag-grid-scrolling-cells{
+  background-color: #709ade;
+}
+
 .attendance-grid .ag-header-cell-text {
   font-size: 10px;
   font-weight: 700;
@@ -143,19 +151,26 @@
   color: var(--color-primary);
 }
 
+.approval_table__status-select{
+  border-radius: 1rem;
+}
+
 .approval_table__status-select--pending {
   color: #f4a93f;
   background-color: #fff6e6;
+  border-color: #f4a93f;
 }
 
 .approval_table__status-select--approved {
   color: #218763;
   background-color: #eaf7ef;
+  border-color: #218763;
 }
 
 .approval_table__status-select--rejected {
   color: #c75050;
   background-color: #fff0ef;
+  border-color: #c75050;
 }
 
 .approval_table__status-select option {
