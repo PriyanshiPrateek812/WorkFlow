@@ -62,3 +62,100 @@
         justify-content: flex-start;
     }
 }
+
+.attendance_calendar {
+    margin-top: 22px;
+    padding: 20px;
+    border: 1px solid var(--color-border);
+    border-radius: 14px;
+    background: var(--color-surface);
+    color: var(--color-text);
+}
+.attendance_calendar_header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 18px;
+}
+.attendance_calendar_title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+}
+.attendance_calendar_subtitle {
+    margin: 4px 0 0;
+    color: var(--color-text-muted);
+    font-size: 12px;
+}
+.attendance_calendar_navigation {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.attendance_calendar_nav_button.MuiButton-root {
+    min-width: 34px;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    color: var(--color-text);
+    font-size: 22px;
+    line-height: 1;
+}
+.attendance_calendar_nav_button.Mui-disabled { opacity: .4; }
+.attendance_calendar_month { min-width: 130px; text-align: center; font-size: 14px; font-weight: 650; }
+.attendance_calendar_grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    overflow: hidden;
+    border-top: 1px solid var(--color-border);
+    border-left: 1px solid var(--color-border);
+    border-radius: 9px;
+}
+.attendance_calendar_weekday {
+    padding: 9px 10px;
+    background: color-mix(in srgb, var(--color-surface) 88%, var(--color-text));
+    color: var(--color-text-muted);
+    font-size: 11px;
+    font-weight: 700;
+    text-align: center;
+}
+.attendance_calendar_weekday, .attendance_calendar_day { border-right: 1px solid var(--color-border); border-bottom: 1px solid var(--color-border); }
+.attendance_calendar_day {
+    min-height: 112px;
+    padding: 9px;
+    background: var(--color-surface);
+}
+.attendance_calendar_day--outside { background: color-mix(in srgb, var(--color-surface) 96%, var(--color-text)); }
+.attendance_calendar_day--outside .attendance_calendar_date { color: var(--color-text-muted); opacity: .45; }
+.attendance_calendar_day--today .attendance_calendar_date {
+    display: inline-grid;
+    width: 25px;
+    height: 25px;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--color-primary);
+    color: #fff;
+}
+.attendance_calendar_date { display: block; font-size: 12px; font-weight: 700; }
+.attendance_calendar_times { display: grid; gap: 5px; margin-top: 9px; color: var(--color-text-muted); font-size: 10px; }
+.attendance_calendar_times b { display: inline-block; min-width: 34px; color: var(--color-text); font-weight: 600; }
+.attendance_calendar_total { padding-top: 4px; border-top: 1px dashed var(--color-border); }
+.attendance_calendar_empty { display: block; margin-top: 13px; color: var(--color-text-muted); font-size: 10px; }
+
+@media (max-width: 700px) {
+    .attendance_calendar { padding: 14px; }
+    .attendance_calendar_day { min-height: 88px; padding: 6px; }
+    .attendance_calendar_times { gap: 4px; font-size: 9px; }
+    .attendance_calendar_times b { min-width: 29px; }
+}
+@media (max-width: 480px) {
+    .attendance_calendar_header { align-items: flex-start; flex-direction: column; }
+    .attendance_calendar_day { min-height: 72px; padding: 5px 3px; }
+    .attendance_calendar_weekday { padding: 7px 2px; font-size: 10px; }
+    .attendance_calendar_times { font-size: 8px; }
+    .attendance_calendar_times b { display: block; }
+    .attendance_calendar_empty { font-size: 8px; }
+}

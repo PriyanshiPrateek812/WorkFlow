@@ -17,10 +17,10 @@ export default function AttendanceLogTotalHrs() {
         const now = Date().tz("Asia/Kolkata");
         const hourMin = now.format("HH:mm");
         if (timeType === "intime") {
-            if(outTime!==null){
+            if(inTime!==null){
                 setDialogContent({
                     title: "Error:",
-                    message: "Log in before recording your log out time.",
+                    message: "Already logged in.",
                 });
                 setOpen(true);
                 return;
