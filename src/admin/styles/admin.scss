@@ -109,11 +109,16 @@
 }
 
 .ag-grid-scrolling-cells{
-  background-color: #dbeafe;
+  background-color: #d6d2f3;
 }
 
 .ag-header-row .ag-grid-scrolling-cells{
-  background-color: #709ade;
+  background-color: var(--color-primary);
+}
+
+.attendance-grid .ag-row-selected{
+  --ag-internal-row-overlay-color: #aca3f4b7;
+  --ag-checkbox-checked-color: #503bf0b7;
 }
 
 .attendance-grid .ag-header-cell-text {
@@ -297,4 +302,10 @@
   .attendance_summary_item_count.MuiTypography-root {
     font-size: 19px;
   }
+}
+
+.footer_container{
+  margin-top: 1rem;
+  display: flex;
+  justify-content: flex-end;
 }

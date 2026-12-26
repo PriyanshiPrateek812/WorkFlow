@@ -1,8 +1,11 @@
 import {AgGridReact} from 'ag-grid-react';
+import { useState } from 'react';
 import { AllCommunityModule, ModuleRegistry } from 'ag-grid-community';
-import type { ColDef, ICellRendererParams } from 'ag-grid-community';
+import type { ColDef, ICellRendererParams, RowSelectedEvent, ValueGetterParams, ValueFormatterParams, GetRowIdParams, SelectionChangedEvent  } from 'ag-grid-community';
 import 'ag-grid-community/styles/ag-grid.css';
 import 'ag-grid-community/styles/ag-theme-alpine.css';
+import { Snackbar } from '@mui/material';
+import Footer from '../../organisms/Footer';
 
 ModuleRegistry.registerModules([AllCommunityModule]);
 
@@ -22,11 +25,17 @@ type AttendanceRow = {
 function editStatusRenderer(params: ICellRendererParams<AttendanceRow, AttendanceStatus>) {
     const status = params.value || "Pending";
 
+    function handleStatusChange(event: React.ChangeEvent<HTMLSelectElement>) {
+        const nextStatus = event.target.value as AttendanceStatus;
+        params.node.setDataValue("status", nextStatus);
+        params.node.setSelected(nextStatus !== "Pending");
+    }
+
     return (
         <select
             aria-label={`Attendance status for ${params.data?.employeeName ?? "employee"}`}
             className={`approval_table__status-select approval_table__status-select--${status.toLowerCase()}`}
-            onChange={(event) => params.node.setDataValue("status", event.target.value)}
+            onChange={handleStatusChange}
             value={status}
         >
             <option value="Pending">Pending</option>
@@ -35,8 +44,7 @@ function editStatusRenderer(params: ICellRendererParams<AttendanceRow, Attendanc
         </select>
     );
 }
-export default function ApprovalTable() {
-    const rowData: AttendanceRow[] = [
+const initialRows: AttendanceRow[] = [
         { id: 1, employeeId: "10061", employeeName: "Aarav Sharma", loggedDate: "2025-12-31", inTime: "", outTime: "18:00", hours: 9},
         { id: 2, employeeId: "10061", employeeName: "Aarav Sharma", loggedDate: "2025-12-30", inTime: "09:05", outTime: "18:10", hours: 9.1},
         { id: 3, employeeId: "10061", employeeName: "Aarav Sharma", loggedDate: "2025-12-29", inTime: "08:55", outTime: "17:55", hours: 9},
@@ -58,13 +66,48 @@ export default function ApprovalTable() {
         { id: 19, employeeId: "10066", employeeName: "Meera Shah", loggedDate: "2025-12-31", inTime: "09:05", outTime: "18:00", hours: 8.9 },
         { id: 20, employeeId: "10066", employeeName: "Meera Shah", loggedDate: "2025-12-30", inTime: "09:00", outTime: "17:45", hours: 8.8 },
 
-    ];
-    const colDefs: ColDef<AttendanceRow>[] = [
+];
+
+function createInitialRows(): AttendanceRow[] {
+    return initialRows.map(copyAttendanceRow);
+}
+
+function copyAttendanceRow(row: AttendanceRow): AttendanceRow {
+    return { ...row, status: row.status ?? "Pending" };
+}
+
+function handleRowSelected({ node }: RowSelectedEvent<AttendanceRow>) {
+    if (!node.data) return;
+
+    if (!node.isSelected()) {
+        node.setDataValue("status", "Pending");
+    } else if (!node.data.status || node.data.status === "Pending") {
+        node.setDataValue("status", "Approved");
+    }
+}
+
+function getAttendanceRowId({ data }: GetRowIdParams<AttendanceRow>): string {
+    return String(data.id);
+}
+
+function getInTime({ data }: ValueGetterParams<AttendanceRow>): string {
+    return data?.inTime || "-";
+}
+
+function getOutTime({ data }: ValueGetterParams<AttendanceRow>): string {
+    return data?.outTime || "-";
+}
+
+function formatHours({ value }: ValueFormatterParams<AttendanceRow, number>): string {
+    return value?.toFixed(2) ?? "-";
+}
+
+const colDefs: ColDef<AttendanceRow>[] = [
         { 
             field: "employeeId", 
-            headerName: "Employee ID",
-            minWidth: 100,
-            maxWidth: 120, 
+            headerName: "E ID",
+            minWidth: 80,
+            maxWidth: 100, 
         },
         { 
             field: "employeeName", 
@@ -83,40 +126,94 @@ export default function ApprovalTable() {
             headerName: "In Time",
             minWidth: 100,
             maxWidth: 100,  
-            valueGetter: ({ data }) => data?.inTime || "-"
+            valueGetter: getInTime
         },
         { 
             field: "outTime", 
             headerName: "Out Time",
             minWidth: 100,
             maxWidth: 100,
-            valueGetter: ({ data }) => data?.outTime || "-"
+            valueGetter: getOutTime
         },
         { 
             field: "hours", 
             headerName: "Hours",
             minWidth: 100,
             maxWidth: 100,
-            valueFormatter: ({ value }) => value?.toFixed(2) ?? "-"
+            valueFormatter: formatHours
         },
         { 
             field: "status", 
             headerName: "Status",
             minWidth: 100,
-            maxWidth: 130,
+            // maxWidth: 130,
             cellRenderer: editStatusRenderer
         },
-    ];
+];
+
+const rowSelection = {
+    mode: "multiRow" as const,
+    checkboxes: true,
+    headerCheckbox: true,
+    selectAll: "currentPage" as const,
+    enableClickSelection: false,
+};
+
+
+
+export default function ApprovalTable() {
+    const [rowData] = useState(createInitialRows);
+
+    const [state, setState] = useState({open: false});
+    const [message, setMessage] = useState("");
+
+    const handleClose = () => {
+        setState({ ...state, open: false });
+    };
+
+    function handleSelectionChanged(event: SelectionChangedEvent<AttendanceRow>) {
+        if (
+            event.source === "uiSelectAll" ||
+            event.source === "uiSelectAllFiltered" ||
+            event.source === "uiSelectAllCurrentPage"
+        ) {
+            const rowsSelected = event.selectedNodes?.length;
+            if(rowsSelected){
+                setMessage(`${rowsSelected} rows are selected.`);                
+            }
+            else{
+                setMessage("All the selections are removed.");
+            }
+            setState({...state, open: true});
+        }
+    }
+
     return(
-        <div className="ag-theme-alpine attendance-grid">
-            <AgGridReact
-                rowData={rowData}
-                columnDefs={colDefs}
-                rowHeight={40}
-                pagination={true}
-                paginationPageSize={10}
-                paginationPageSizeSelector={[10, 20, 50]}
+        <div className="approval-table">
+            <Snackbar
+                anchorOrigin={{ vertical: 'top', horizontal: 'right' }}
+                open={state.open}
+                onClose={handleClose}
+                message={message}
             />
+            <div className="ag-theme-alpine attendance-grid">
+                <AgGridReact
+                    theme="legacy"
+                    rowData={rowData}
+                    columnDefs={colDefs}
+                    getRowId={getAttendanceRowId}
+                    rowSelection={rowSelection}
+                    onRowSelected={handleRowSelected}
+                    onSelectionChanged={handleSelectionChanged}
+                    rowHeight={40}
+                    pagination={true}
+                    paginationPageSize={10}
+                    paginationPageSizeSelector={[10, 20, 50]}
+                />
+            </div>
+
+            <Footer/>
+            
         </div>
     )
 }
